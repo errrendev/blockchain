@@ -25,9 +25,13 @@ runs = 1000
 
 # ── RPC endpoints (override with env vars) ───────────────────────────────────
 [rpc_endpoints]
-localhost = "http://localhost:8545"
-sepolia   = "${RPC_URL}"
+localhost      = "http://localhost:8545"
+sepolia        = "${RPC_URL}"
+polygon        = "${POLYGON_RPC_URL}"
+polygon_mumbai = "${POLYGON_MUMBAI_RPC_URL}"
 
-# ── Etherscan (for contract verification) ────────────────────────────────────
+# ── Etherscan / Polygonscan (for contract verification) ──────────────────────
 [etherscan]
-sepolia = { key = "${ETHERSCAN_API_KEY}", chain = "sepolia" }
+sepolia        = { key = "${ETHERSCAN_API_KEY}", chain = "sepolia" }
+polygon        = { key = "${POLYGONSCAN_API_KEY}", chain = "polygon", url = "https://api.polygonscan.com/api" }
+polygon_mumbai = { key = "${POLYGONSCAN_API_KEY}", chain = 80001, url = "https://api-testnet.polygonscan.com/api" }

@@ -9,10 +9,10 @@ contract campaignFactory {
         string title,
         uint requiredAmount,
         address indexed owner,
-        address campaignAddress, 
+        address campaignAddress,
         string imgUrl,
-        uint indexed timeStamp, 
-        string indexed category, 
+        uint indexed timeStamp,
+        string indexed category,
         string campaignStory
     );
 
@@ -23,11 +23,13 @@ contract campaignFactory {
         string memory campaignCategory,
         string memory campaignStory
     ) public {
+        // Pass msg.sender so Campaign.owner = the actual user, not this factory
         Campaign newCampaign = new Campaign(
             campaignTitle,
             requireCampaignAmount,
             imgUrl,
-            campaignStory
+            campaignStory,
+            msg.sender
         );
 
         deployedCampaigns.push(address(newCampaign));
@@ -63,13 +65,15 @@ contract Campaign {
         string memory campaignTitle,
         uint requireCampaignAmount,
         string memory imgUrl,
-        string memory campaignStory
+        string memory campaignStory,
+        address campaignOwner
     ) {
         title = campaignTitle;
         requiredAmount = requireCampaignAmount;
         image = imgUrl;
         story = campaignStory;
-        owner = payable(msg.sender);
+        // Set owner to the actual user who called createCampaign, not the factory
+        owner = payable(campaignOwner);
     }
 
     function donate() public payable {
@@ -77,7 +81,7 @@ contract Campaign {
         require(requiredAmount > receivedAmount, "Required Amount Fullfiled");
 
         (bool sent, ) = owner.call{value: msg.value}("");
-        require(sent, "Transfer failed"); 
+        require(sent, "Transfer failed");
 
         receivedAmount += msg.value;
         emit donated(msg.sender, msg.value, block.timestamp);
